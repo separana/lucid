@@ -8,8 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lucid" />
   <title>Lucid — Lucide Dromen Trainer & Logboek</title>
-<link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" id="icon-placeholder" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #07080f;
@@ -29,7 +28,7 @@
       --rose: #fb7185;
       --rose-soft: rgba(251, 113, 133, 0.14);
       --radius: 16px;
-      --nav-height: 70px;
+      --nav-height: 72px;
     }
 
     * {
@@ -39,22 +38,31 @@
       padding: 0;
     }
 
+    html, body {
+      touch-action: manipulation;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.5;
       min-height: 100dvh;
-      padding-bottom: calc(var(--nav-height) + 24px);
+      padding-bottom: calc(var(--nav-height) + 28px);
       overflow-x: hidden;
     }
 
-    /* Header */
+    button, .check-item, .chip, summary {
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(7, 8, 15, 0.88);
+      background: rgba(7, 8, 15, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 18px;
@@ -77,11 +85,7 @@
       box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
     }
 
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
 
     .brand span {
       font-size: 0.72rem;
@@ -92,51 +96,30 @@
       font-weight: 600;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .header-actions { display: flex; gap: 8px; }
 
     .icon-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
     }
 
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Container & Views */
     main {
       max-width: 680px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .view {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Typography */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -156,7 +139,6 @@
     .card-title {
       font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -174,15 +156,10 @@
     .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
     .badge-rose { background: var(--rose-soft); color: var(--rose); }
 
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    .muted { color: var(--text-muted); font-size: 0.85rem; }
 
-    /* Inputs & Buttons */
     input[type="text"],
     input[type="password"],
-    input[type="number"],
     textarea,
     select {
       width: 100%;
@@ -191,20 +168,12 @@
       color: var(--text);
       border-radius: 12px;
       padding: 11px 13px;
-      font-size: 0.94rem;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--purple);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 96px;
-    }
+    textarea { resize: vertical; min-height: 96px; }
 
     label {
       display: block;
@@ -219,65 +188,24 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border-radius: 12px;
       border: 1px solid transparent;
       font-weight: 600;
       font-size: 0.9rem;
-      cursor: pointer;
       font-family: inherit;
-      transition: transform 0.1s, opacity 0.15s;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; }
+    .btn-primary { background: linear-gradient(135deg, var(--purple-strong), #6d28d9); color: #fff; }
+    .btn-amber { background: var(--amber); color: #090a0f; }
+    .btn-secondary { background: var(--bg-elevated); border-color: var(--border); color: var(--text); }
+    .btn-ghost { background: transparent; color: var(--text-muted); padding: 8px 10px; font-size: 0.82rem; }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--purple-strong), #6d28d9);
-      color: #fff;
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #090a0f;
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      border-radius: 10px;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Anchor Box */
     .anchor-quote {
       margin-top: 10px;
       padding: 12px 14px;
@@ -289,7 +217,6 @@
       color: #fde68a;
     }
 
-    /* Reality Check Hero */
     .rc-box {
       display: flex;
       align-items: center;
@@ -302,20 +229,8 @@
       margin-bottom: 14px;
     }
 
-    .rc-count {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--amber);
-      line-height: 1.1;
-    }
-
-    .rc-chain {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
+    .rc-count { font-size: 2rem; font-weight: 800; color: var(--amber); line-height: 1.1; }
+    .rc-chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
     .rc-step {
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -324,18 +239,9 @@
       text-align: center;
       font-size: 0.76rem;
     }
+    .rc-step strong { display: block; color: var(--purple); font-size: 0.78rem; }
 
-    .rc-step strong {
-      display: block;
-      color: var(--purple);
-      font-size: 0.78rem;
-    }
-
-    /* Checklist */
-    .checklist-group {
-      margin-top: 12px;
-    }
-
+    .checklist-group { margin-top: 12px; }
     .checklist-group-title {
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -349,21 +255,15 @@
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      padding: 10px;
+      padding: 11px;
       border-radius: 12px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       margin-bottom: 7px;
-      cursor: pointer;
     }
 
-    .check-item.done {
-      opacity: 0.58;
-    }
-
-    .check-item.done .check-label {
-      text-decoration: line-through;
-    }
+    .check-item.done { opacity: 0.58; }
+    .check-item.done .check-label { text-decoration: line-through; }
 
     .check-box {
       width: 22px;
@@ -380,35 +280,12 @@
       font-weight: 800;
     }
 
-    .check-item.done .check-box {
-      background: var(--emerald);
-      border-color: var(--emerald);
-    }
+    .check-item.done .check-box { background: var(--emerald); border-color: var(--emerald); }
+    .check-label { font-size: 0.88rem; font-weight: 600; }
+    .check-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
 
-    .check-label {
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .check-sub {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Routine Trainer */
-    .trainer-stage {
-      text-align: center;
-      padding: 20px 14px;
-    }
-
-    .phase-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
+    .trainer-stage { text-align: center; padding: 20px 14px; }
+    .phase-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; }
     .phase-pill {
       padding: 7px 6px;
       border-radius: 10px;
@@ -418,12 +295,7 @@
       color: var(--text-muted);
       font-weight: 600;
     }
-
-    .phase-pill.active {
-      border-color: var(--amber);
-      color: var(--amber);
-      background: var(--amber-soft);
-    }
+    .phase-pill.active { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
 
     .timer-ring {
       width: 170px;
@@ -438,31 +310,11 @@
       background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);
       transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
     }
+    .timer-ring.inhale { transform: scale(1.1); box-shadow: 0 0 32px rgba(167, 139, 250, 0.45); }
+    .timer-ring.exhale { transform: scale(0.95); box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+    .timer-seconds { font-size: 2.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .timer-cue { font-size: 0.82rem; color: var(--amber); font-weight: 600; margin-top: 2px; }
 
-    .timer-ring.inhale {
-      transform: scale(1.1);
-      box-shadow: 0 0 32px rgba(167, 139, 250, 0.45);
-    }
-
-    .timer-ring.exhale {
-      transform: scale(0.95);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
-    }
-
-    .timer-seconds {
-      font-size: 2.3rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-cue {
-      font-size: 0.82rem;
-      color: var(--amber);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Accordion / Cheatsheet */
     details {
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -470,34 +322,11 @@
       padding: 11px 13px;
       margin-bottom: 8px;
     }
-
-    summary {
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    summary { font-weight: 600; font-size: 0.9rem; list-style: none; display: flex; justify-content: space-between; }
     summary::-webkit-details-marker { display: none; }
+    details p, details ul { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); }
+    details ul { padding-left: 18px; }
 
-    details p, details ul {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    details ul {
-      padding-left: 18px;
-    }
-
-    details li {
-      margin-bottom: 4px;
-    }
-
-    /* Voice Recorder */
     .voice-bar {
       display: flex;
       align-items: center;
@@ -510,109 +339,44 @@
     }
 
     .mic-btn {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
       border-radius: 50%;
       border: none;
       background: var(--purple-strong);
       color: #fff;
       font-size: 1.2rem;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .mic-btn.recording { background: var(--rose); }
 
-    .mic-btn.recording {
-      background: var(--rose);
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.6); }
-      70% { box-shadow: 0 0 0 12px rgba(251, 113, 133, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
-    }
-
-    .wave-bars {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 22px;
-    }
-
-    .wave-bars span {
-      width: 3px;
-      height: 6px;
-      background: var(--purple);
-      border-radius: 3px;
-      transition: height 0.15s;
-    }
-
-    .recording .wave-bars span {
-      background: var(--rose);
-      animation: wave 0.7s infinite ease-in-out;
-    }
-
-    .recording .wave-bars span:nth-child(2) { animation-delay: 0.1s; }
-    .recording .wave-bars span:nth-child(3) { animation-delay: 0.2s; }
-    .recording .wave-bars span:nth-child(4) { animation-delay: 0.3s; }
-    .recording .wave-bars span:nth-child(5) { animation-delay: 0.4s; }
-
-    @keyframes wave {
-      0%, 100% { height: 5px; }
-      50% { height: 20px; }
-    }
-
-    /* Chips & Tags */
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .chip {
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text-muted);
       font-size: 0.78rem;
       font-weight: 600;
-      cursor: pointer;
     }
+    .chip.selected { background: var(--purple-soft); border-color: var(--purple); color: var(--text); }
 
-    .chip.selected {
-      background: var(--purple-soft);
-      border-color: var(--purple);
-      color: var(--text);
-    }
-
-    .star-row {
-      display: flex;
-      gap: 6px;
-    }
-
+    .star-row { display: flex; gap: 6px; }
     .star-btn {
       flex: 1;
-      padding: 8px 0;
+      padding: 10px 0;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text-muted);
       font-weight: 700;
-      cursor: pointer;
     }
+    .star-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
 
-    .star-btn.active {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-
-    /* Dream Entry Card */
     .dream-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -620,100 +384,30 @@
       padding: 15px;
       margin-bottom: 12px;
     }
+    .dream-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .dream-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .dream-body { font-size: 0.9rem; color: #d6daf0; white-space: pre-line; margin-bottom: 10px; }
+    .dream-media { margin: 10px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-input); }
+    .dream-media img, .dream-media video { width: 100%; display: block; max-height: 360px; object-fit: cover; }
 
-    .dream-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .dream-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .dream-body {
-      font-size: 0.9rem;
-      color: #d6daf0;
-      white-space: pre-line;
-      margin-bottom: 10px;
-    }
-
-    .dream-media {
-      margin: 10px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-    }
-
-    .dream-media img, .dream-media video {
-      width: 100%;
-      display: block;
-      max-height: 360px;
-      object-fit: cover;
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-
-    .stat-val {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--purple);
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--purple); }
     .stat-val.amber { color: var(--amber); }
     .stat-val.emerald { color: var(--emerald); }
 
-    .bar-row {
-      margin-bottom: 9px;
-    }
+    .bar-row { margin-bottom: 9px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px; }
+    .bar-track { height: 8px; background: var(--bg-input); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple-strong), var(--amber)); border-radius: 999px; }
 
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-bottom: 3px;
-    }
-
-    .bar-track {
-      height: 8px;
-      background: var(--bg-input);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--purple-strong), var(--amber));
-      border-radius: 999px;
-    }
-
-    /* Bottom Nav */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: rgba(14, 16, 28, 0.95);
+      background: rgba(14, 16, 28, 0.96);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -730,34 +424,26 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      cursor: pointer;
       font-family: inherit;
     }
+    .nav-item span.nav-ico { font-size: 1.25rem; }
+    .nav-item.active { color: var(--amber); }
 
-    .nav-item span.nav-ico {
-      font-size: 1.25rem;
-    }
-
-    .nav-item.active {
-      color: var(--amber);
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 9, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(3, 4, 9, 0.85);
       z-index: 50;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      pointer-events: none;
     }
-
     .modal-backdrop.open {
       display: flex;
+      pointer-events: auto;
     }
 
     .modal-sheet {
@@ -769,20 +455,9 @@
       max-height: 90dvh;
       overflow-y: auto;
       padding: 18px;
-      animation: slideUp 0.2s ease;
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .mb-10 { margin-bottom: 10px; }
     .mb-14 { margin-bottom: 14px; }
     .mt-10 { margin-top: 10px; }
@@ -800,8 +475,8 @@
       font-size: 0.84rem;
       font-weight: 600;
       z-index: 60;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
       display: none;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -810,35 +485,31 @@
   <header>
     <div class="brand">
       <div class="brand-orb"></div>
-      <div>
-        <h1>Lucid</h1>
-      </div>
+      <h1>Lucid</h1>
       <span id="streak-badge">0d streak</span>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="openQuickLog()" title="Snel droom loggen">➕</button>
-      <button class="icon-btn" onclick="openSettings()" title="Instellingen & AI">⚙️</button>
+      <button type="button" class="icon-btn" id="btn-quick-log" title="Snel droom loggen">➕</button>
+      <button type="button" class="icon-btn" id="btn-settings" title="Instellingen & AI">⚙️</button>
     </div>
   </header>
 
   <div id="toast" class="toast"></div>
 
   <main>
-    <!-- ==================== TAB 1: VANDAAG ==================== -->
+    <!-- TAB 1: VANDAAG -->
     <section id="view-today" class="view active">
-      <!-- Reality Check Hero -->
       <div class="rc-box">
         <div>
           <div class="muted">Reality Checks vandaag</div>
           <div class="rc-count" id="rc-counter">0 <span style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">/ 8 doel</span></div>
           <div class="muted" style="font-size:0.78rem;margin-top:2px;">Neus dichtknijpen → uitademen → handen wrijven</div>
         </div>
-        <button class="btn btn-amber" onclick="triggerRealityCheck()" style="padding:14px 18px;font-size:0.95rem;">
+        <button type="button" class="btn btn-amber" id="btn-rc-add" style="padding:14px 18px;font-size:0.95rem;">
           👃 Check gedaan
         </button>
       </div>
 
-      <!-- Kettingreactie geheugensteun -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">⚡ 10-Seconden Kettingreactie</div>
@@ -851,33 +522,31 @@
         </div>
         <div class="btn-row mt-10" style="align-items:center;justify-content:space-between;">
           <span class="muted" id="reminder-status">Herinnerings-chime: Uit</span>
-          <button class="btn btn-secondary btn-sm" id="reminder-toggle-btn" onclick="toggleReminder()">🔔 Start chime (45m)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reminder-toggle-btn">🔔 Start chime (45m)</button>
         </div>
       </div>
 
-      <!-- Avonddoel & Als-Dan Anker -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🎯 Doel voor vannacht</div>
           <span class="badge badge-amber">Prospectief geheugen</span>
         </div>
-        <input type="text" id="night-goal-input" placeholder="Bijv. door een rode deur stappen om mijn papa te zien..." oninput="saveNightGoal()" />
+        <input type="text" id="night-goal-input" placeholder="Bijv. door een rode deur stappen om mijn papa te zien..." />
         <div class="anchor-quote" id="anchor-preview">
           "Als ik mijn handen wrijf in mijn droom, dan stap ik direct op mijn doel af."
         </div>
       </div>
 
-      <!-- Dagchecklist -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">✅ Dagelijkse Routine Checklist</div>
-          <button class="btn btn-ghost" onclick="resetChecklist()">Reset dag</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-checklist">Reset dag</button>
         </div>
         <div id="checklist-container"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: AVONDROUTINE ==================== -->
+    <!-- TAB 2: AVONDROUTINE -->
     <section id="view-routine" class="view">
       <div class="card trainer-stage">
         <div class="card-header" style="justify-content:center;">
@@ -901,56 +570,47 @@
         </p>
 
         <div class="btn-row" style="justify-content:center;">
-          <button class="btn btn-primary" id="trainer-start-btn" onclick="toggleTrainer()">▶ Start 2-minuten routine</button>
-          <button class="btn btn-secondary" onclick="resetTrainer()">↺ Reset</button>
+          <button type="button" class="btn btn-primary" id="trainer-start-btn">▶ Start 2-minuten routine</button>
+          <button type="button" class="btn btn-secondary" id="trainer-reset-btn">↺ Reset</button>
         </div>
       </div>
 
-      <!-- Spiekbrief -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🧭 Snelgids in de Droom</div>
         </div>
-
         <details open>
           <summary>1. Eerste 10 seconden: Stabiliseren <span>▾</span></summary>
           <ul>
-            <li><strong>Handen wrijven:</strong> Focus op wrijving en warmte om je aandacht weg te halen bij je bed.</li>
-            <li><strong>Omgeving voelen:</strong> Raak de vloer of een muur aan en bekijk één detail haarscherp.</li>
-            <li><strong>Opwinding dempen:</strong> Beweeg in slow motion; bij seksuele of euforische pieken eerst rustig uitademen.</li>
+            <li><strong>Handen wrijven:</strong> Focus op wrijving en warmte.</li>
+            <li><strong>Omgeving voelen:</strong> Raak de vloer of een muur aan en bekijk één detail scherp.</li>
+            <li><strong>Opwinding dempen:</strong> Beweeg in slow motion; adem eerst rustig uit.</li>
           </ul>
         </details>
-
         <details>
           <summary>2. Indirecte controle (De deur-methode) <span>▾</span></summary>
-          <p>Forceer niets uit het niets. Loop naar een deur of draai je om met de rustige verwachting dat de persoon of plek achter je wacht. Spreek kalm hardop: <em>"Scherp beeld nu"</em>.</p>
+          <p>Forceer niets uit het niets. Loop naar een deur of draai je om met de rustige verwachting dat de persoon of plek achter je wacht.</p>
         </details>
-
         <details>
           <summary>3. False Awakenings omdraaien <span>▾</span></summary>
-          <p>Denk je dat je wakker bent en je klaarmaakt voor je werk? Knijp <strong>altijd</strong> eerst je neus dicht voordat je opstaat. Kun je ademen, dan sta je direct in een stabiele lucide droom.</p>
+          <p>Denk je dat je wakker bent? Knijp <strong>altijd</strong> eerst je neus dicht voordat je opstaat.</p>
         </details>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: DROOMLOGBOEK ==================== -->
+    <!-- TAB 3: DROOMLOGBOEK -->
     <section id="view-log" class="view">
-      <!-- Snel inspreken & loggen kaart -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🎙️ Nieuw Droomverslag</div>
           <span class="badge badge-purple" id="ai-mode-badge">Offline opschoning actief</span>
         </div>
 
-        <!-- Voice-to-text balk -->
         <div class="voice-bar" id="voice-bar">
-          <button class="mic-btn" id="mic-btn" onclick="toggleSpeech()" title="Spreek je droom in">🎤</button>
+          <button type="button" class="mic-btn" id="mic-btn" title="Spreek je droom in">🎤</button>
           <div style="flex:1;">
             <div style="font-size:0.86rem;font-weight:600;" id="voice-status">Tik op de microfoon om in te spreken</div>
             <div class="muted" style="font-size:0.75rem;">Spreek rustig in flarden — daarna herfraseer je naar mooie zinnen.</div>
-          </div>
-          <div class="wave-bars">
-            <span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
 
@@ -960,8 +620,8 @@
         </div>
 
         <div class="btn-row mb-14">
-          <button class="btn btn-secondary btn-sm" id="rephrase-btn" onclick="rephraseDreamText()">✨ Herfraseer naar mooie zinnen</button>
-          <button class="btn btn-ghost btn-sm" id="undo-rephrase-btn" onclick="undoRephrase()" style="display:none;">↩ Origineel</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="rephrase-btn">✨ Herfraseer naar mooie zinnen</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="undo-rephrase-btn" style="display:none;">↩ Origineel</button>
         </div>
 
         <div class="grid-2 mb-10">
@@ -984,11 +644,11 @@
           <div>
             <label>Helderheid &amp; Controle (1–5)</label>
             <div class="star-row" id="clarity-stars">
-              <button type="button" class="star-btn" data-val="1" onclick="setClarity(1)">1</button>
-              <button type="button" class="star-btn" data-val="2" onclick="setClarity(2)">2</button>
-              <button type="button" class="star-btn active" data-val="3" onclick="setClarity(3)">3</button>
-              <button type="button" class="star-btn" data-val="4" onclick="setClarity(4)">4</button>
-              <button type="button" class="star-btn" data-val="5" onclick="setClarity(5)">5</button>
+              <button type="button" class="star-btn" data-val="1">1</button>
+              <button type="button" class="star-btn" data-val="2">2</button>
+              <button type="button" class="star-btn active" data-val="3">3</button>
+              <button type="button" class="star-btn" data-val="4">4</button>
+              <button type="button" class="star-btn" data-val="5">5</button>
             </div>
           </div>
           <div>
@@ -1006,12 +666,12 @@
         <div class="mb-10">
           <label>Gebruikte techniek / Stabilisatie</label>
           <div class="chip-group" id="tech-chips">
-            <span class="chip" onclick="toggleChip(this)">Neus-check</span>
-            <span class="chip" onclick="toggleChip(this)">Handen wrijven</span>
-            <span class="chip" onclick="toggleChip(this)">Grond/muur voelen</span>
-            <span class="chip" onclick="toggleChip(this)">Deur-methode</span>
-            <span class="chip" onclick="toggleChip(this)">Vliegen</span>
-            <span class="chip" onclick="toggleChip(this)">Gesprek</span>
+            <span class="chip">Neus-check</span>
+            <span class="chip">Handen wrijven</span>
+            <span class="chip">Grond/muur voelen</span>
+            <span class="chip">Deur-methode</span>
+            <span class="chip">Vliegen</span>
+            <span class="chip">Gesprek</span>
           </div>
         </div>
 
@@ -1020,14 +680,13 @@
           <input type="text" id="dream-signs" placeholder="Bijv. werk, fiets, ouderlijk huis, vliegen" />
         </div>
 
-        <button class="btn btn-primary btn-block" onclick="saveDreamEntry()">💾 Droom opslaan in logboek</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-save-dream">💾 Droom opslaan in logboek</button>
       </div>
 
-      <!-- Zoek & Filter -->
       <div class="card">
         <div class="grid-2 mb-10">
-          <input type="text" id="search-dreams" placeholder="🔍 Zoek op woord of sign..." oninput="renderDreams()" />
-          <select id="filter-dreams" onchange="renderDreams()">
+          <input type="text" id="search-dreams" placeholder="🔍 Zoek op woord of sign..." />
+          <select id="filter-dreams">
             <option value="all">Alle dromen</option>
             <option value="lucide">Alleen Lucide</option>
             <option value="false_awakening">False Awakenings</option>
@@ -1039,7 +698,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: INZICHTEN ==================== -->
+    <!-- TAB 4: INZICHTEN -->
     <section id="view-stats" class="view">
       <div class="stats-grid">
         <div class="stat-box">
@@ -1078,94 +737,84 @@
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('today', this)">
+    <button type="button" class="nav-item active" data-tab="today">
       <span class="nav-ico">✨</span>
       <span>Vandaag</span>
     </button>
-    <button class="nav-item" onclick="switchTab('routine', this)">
+    <button type="button" class="nav-item" data-tab="routine">
       <span class="nav-ico">🌙</span>
       <span>Routine</span>
     </button>
-    <button class="nav-item" onclick="switchTab('log', this)">
+    <button type="button" class="nav-item" data-tab="log">
       <span class="nav-ico">📖</span>
       <span>Logboek</span>
     </button>
-    <button class="nav-item" onclick="switchTab('stats', this)">
+    <button type="button" class="nav-item" data-tab="stats">
       <span class="nav-ico">📊</span>
       <span>Inzichten</span>
     </button>
   </nav>
 
-  <!-- ==================== MODAL: AI MEDIA STUDIO ==================== -->
-  <div class="modal-backdrop" id="media-modal" onclick="closeModalOnBackdrop(event, 'media-modal')">
+  <!-- MODAL: AI MEDIA STUDIO -->
+  <div class="modal-backdrop" id="media-modal">
     <div class="modal-sheet">
       <div class="card-header">
         <div class="card-title">🎨 AI Droombeeld &amp; Video Studio</div>
-        <button class="icon-btn" onclick="closeModal('media-modal')">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="media-modal">✕</button>
       </div>
-
       <p class="muted mb-10">Zet je geherfraseerde droomscène om in een visueel beeld of een korte droomclip.</p>
-
       <div class="mb-10">
         <label for="media-style">Visuele stijl</label>
-        <select id="media-style" onchange="updateMediaPromptPreview()">
+        <select id="media-style">
           <option value="surrealist ethereal dreamscape painting, volumetric lighting, rich atmosphere">Surrealistisch droomlandschap</option>
           <option value="cinematic 35mm film still, moody twilight, shallow depth of field, photorealistic">Filmisch 35mm (realistisch)</option>
           <option value="studio ghibli inspired anime art, luminous night sky, painterly details">Sfeervolle Anime</option>
           <option value="mystical bioluminescent fantasy art, deep indigo and amber glow">Mystiek &amp; Lichtgevend</option>
         </select>
       </div>
-
       <div class="mb-10">
-        <label for="media-prompt">Visuele scène-prompt (automatisch opgesteld)</label>
+        <label for="media-prompt">Visuele scène-prompt</label>
         <textarea id="media-prompt" style="min-height:78px;"></textarea>
       </div>
-
       <div class="grid-2 mb-10">
-        <button class="btn btn-primary" id="gen-img-btn" onclick="generateDreamImage()">🖼️ Genereer Afbeelding</button>
-        <button class="btn btn-amber" id="gen-vid-btn" onclick="generateDreamVideo()">🎬 Genereer Video (AI)</button>
+        <button type="button" class="btn btn-primary" id="gen-img-btn">🖼️ Genereer Afbeelding</button>
+        <button type="button" class="btn btn-amber" id="gen-vid-btn">🎬 Genereer Video (AI)</button>
       </div>
-
       <div id="media-status" class="muted mb-10" style="text-align:center;"></div>
       <div id="media-result"></div>
-
       <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px;">
-        <div class="muted" style="font-size:0.78rem;margin-bottom:6px;">Geen API-sleutel? Gebruik gratis externe generators met jouw prompt:</div>
+        <div class="muted" style="font-size:0.78rem;margin-bottom:6px;">Geen API-sleutel? Gebruik gratis externe generators:</div>
         <div class="btn-row">
-          <button class="btn btn-secondary btn-sm" onclick="openExternalAI('image')">↗ Gratis AI Beeld (ImageFX)</button>
-          <button class="btn btn-secondary btn-sm" onclick="openExternalAI('video')">↗ Gratis AI Video (Luma / Kling)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="ext-img-btn">↗ Gratis AI Beeld (ImageFX)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="ext-vid-btn">↗ Gratis AI Video (Luma)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: INSTELLINGEN & BACKUP ==================== -->
-  <div class="modal-backdrop" id="settings-modal" onclick="closeModalOnBackdrop(event, 'settings-modal')">
+  <!-- MODAL: INSTELLINGEN & BACKUP -->
+  <div class="modal-backdrop" id="settings-modal">
     <div class="modal-sheet">
       <div class="card-header">
         <div class="card-title">⚙️ Instellingen &amp; AI Koppeling</div>
-        <button class="icon-btn" onclick="closeModal('settings-modal')">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="settings-modal">✕</button>
       </div>
-
       <div class="card">
         <div class="card-title mb-10">🤖 Optionele Gemini API-sleutel</div>
         <p class="muted mb-10">
-          Zonder sleutel werkt de app 100% lokaal (inclusief Nederlandse tekstopschoning). Met een gratis Gemini API-sleutel (via Google AI Studio) krijg je geavanceerde AI-herfrasering, automatische titel/tags én directe beeld/video-generatie in de app. De sleutel blijft enkel lokaal op jouw toestel opgeslagen.
+          Zonder sleutel werkt de app 100% lokaal. Met een gratis Gemini API-sleutel krijg je AI-herfrasering en directe beeld/video-generatie.
         </p>
         <input type="password" id="api-key-input" placeholder="AIzaSy..." class="mb-10" />
-        <button class="btn btn-primary btn-sm" onclick="saveApiKey()">Sleutel opslaan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-apikey">Sleutel opslaan</button>
       </div>
-
       <div class="card">
         <div class="card-title mb-10">💾 Back-up &amp; Gegevens</div>
-        <p class="muted mb-10">Exporteer je volledige droomlogboek als JSON-bestand of zet een eerdere back-up terug.</p>
         <div class="btn-row">
-          <button class="btn btn-secondary btn-sm" onclick="exportData()">⬇ Exporteer JSON</button>
-          <label class="btn btn-secondary btn-sm" style="margin:0;cursor:pointer;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export">⬇ Exporteer JSON</button>
+          <label class="btn btn-secondary btn-sm" style="margin:0;">
             ⬆ Importeer JSON
-            <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
+            <input type="file" id="input-import" accept=".json" style="display:none;" />
           </label>
         </div>
       </div>
@@ -1173,120 +822,137 @@
   </div>
 
   <script>
-    /* ==================== PWA MANIFEST & ICON ==================== */
-    (function setupPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#07080f"/><circle cx="256" cy="256" r="150" fill="url(#g)"/><defs><radialGradient id="g" cx="35%" cy="35%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#7c3aed"/></radialGradient></defs></svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
-      document.getElementById('icon-placeholder').href = iconUrl;
+    document.addEventListener('DOMContentLoaded', () => {
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', cat: 'Overdag', label: 'Doe 5 tot 10 keer een reality check met echte aandacht', sub: 'Neus dichtknijpen en proberen te ademen', done: false },
+        { id: 'c2', cat: 'Overdag', label: 'Koppel elke check aan 5 seconden handen wrijven', sub: 'Adem rustig uit en wrijf je handen warm', done: false },
+        { id: 'c3', cat: 'Voor het slapen (2 min)', label: 'Kies één concreet doel voor vannacht', sub: 'Vul hierboven je als-dan-anker in', done: false },
+        { id: 'c4', cat: 'Voor het slapen (2 min)', label: 'Oefen de kettingreactie 1 keer fysiek op bed', sub: 'Neus-check → uitademen → handen wrijven', done: false },
+        { id: 'c5', cat: 'In de droom & bij ontwaken', label: 'Eerst 10 seconden stabiliseren bij lucide worden', sub: 'Geen haast: handen wrijven & omgeving voelen', done: false },
+        { id: 'c6', cat: 'In de droom & bij ontwaken', label: 'Direct de neus-check doen zodra je wakker wordt', sub: 'Vangt false awakenings op voor je opstaat', done: false },
+        { id: 'c7', cat: 'In de droom & bij ontwaken', label: 'Noteer of spreek 2 steekwoorden in bij ontwaken', sub: 'Traint je droomgeheugen voor volgende nacht', done: false }
+      ];
 
-      const manifest = {
-        name: 'Lucid — Lucide Dromen Trainer & Logboek',
-        short_name: 'Lucid',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#07080f',
-        theme_color: '#07080f',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+      let state = {
+        nightGoal: '',
+        rcDate: new Date().toDateString(),
+        rcCount: 0,
+        checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+        dreams: [],
+        apiKey: ''
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('manifest-placeholder').href = URL.createObjectURL(blob);
-    })();
 
-    /* ==================== STATE & STORAGE ==================== */
-    const DEFAULT_CHECKLIST = [
-      { id: 'c1', cat: 'Overdag', label: 'Doe 5 tot 10 keer een reality check met echte aandacht', sub: 'Neus dichtknijpen en proberen te ademen', done: false },
-      { id: 'c2', cat: 'Overdag', label: 'Koppel elke check aan 5 seconden handen wrijven', sub: 'Adem rustig uit en wrijf je handen warm', done: false },
-      { id: 'c3', cat: 'Voor het slapen (2 min)', label: 'Kies één concreet doel voor vannacht', sub: 'Vul hierboven je als-dan-anker in', done: false },
-      { id: 'c4', cat: 'Voor het slapen (2 min)', label: 'Oefen de kettingreactie 1 keer fysiek op bed', sub: 'Neus-check → uitademen → handen wrijven', done: false },
-      { id: 'c5', cat: 'In de droom & bij ontwaken', label: 'Eerst 10 seconden stabiliseren bij lucide worden', sub: 'Geen haast: handen wrijven & omgeving voelen', done: false },
-      { id: 'c6', cat: 'In de droom & bij ontwaken', label: 'Direct de neus-check doen zodra je wakker wordt', sub: 'Vangt false awakenings op voor je opstaat', done: false },
-      { id: 'c7', cat: 'In de droom & bij ontwaken', label: 'Noteer of spreek 2 steekwoorden in bij ontwaken', sub: 'Traint je droomgeheugen voor volgende nacht', done: false }
-    ];
-
-    let state = {
-      nightGoal: '',
-      rcDate: new Date().toDateString(),
-      rcCount: 0,
-      checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
-      dreams: [],
-      apiKey: ''
-    };
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('lucid_app_state_v1'));
-        if (saved) {
-          state = { ...state, ...saved };
-          const today = new Date().toDateString();
-          if (state.rcDate !== today) {
-            state.rcDate = today;
-            state.rcCount = 0;
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('lucid_app_state_v1'));
+          if (saved) {
+            state = { ...state, ...saved };
+            const today = new Date().toDateString();
+            if (state.rcDate !== today) {
+              state.rcDate = today;
+              state.rcCount = 0;
+            }
           }
-        }
-      } catch (e) { console.error(e); }
-    }
+        } catch (e) {}
+      }
 
-    function saveState() {
-      localStorage.setItem('lucid_app_state_v1', JSON.stringify(state));
-      updateStreakBadge();
-    }
+      function saveState() {
+        try {
+          localStorage.setItem('lucid_app_state_v1', JSON.stringify(state));
+        } catch (e) {}
+        updateStreakBadge();
+      }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
-    }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+      }
 
-    /* ==================== NAVIGATION ==================== */
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + tabName).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      if (tabName === 'stats') renderStats();
-      if (tabName === 'log') renderDreams();
-    }
+      function switchTab(tabName) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + tabName);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        if (tabName === 'stats') renderStats();
+        if (tabName === 'log') renderDreams();
+      }
 
-    function openQuickLog() {
-      const logNav = document.querySelectorAll('.nav-item')[2];
-      switchTab('log', logNav);
-      document.getElementById('dream-text').focus();
-    }
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
 
-    /* ==================== TAB 1: TODAY & REALITY CHECKS ==================== */
-    function triggerRealityCheck() {
-      state.rcCount++;
-      if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
-      playSoftChime(528, 0.12);
-      saveState();
-      renderToday();
-      showToast('Check gelogd! Adem uit & wrijf 5s je handen.');
-    }
+      document.getElementById('btn-quick-log').addEventListener('click', () => {
+        switchTab('log');
+        document.getElementById('dream-text').focus();
+      });
 
-    function saveNightGoal() {
-      state.nightGoal = document.getElementById('night-goal-input').value;
-      saveState();
-      updateAnchorPreview();
-    }
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        document.getElementById('api-key-input').value = state.apiKey || '';
+        document.getElementById('settings-modal').classList.add('open');
+      });
 
-    function updateAnchorPreview() {
-      const g = state.nightGoal.trim();
-      const preview = document.getElementById('anchor-preview');
-      preview.textContent = g
-        ? `"Als ik mijn handen wrijf in mijn droom, dan ga ik direct ${g.charAt(0).toLowerCase() + g.slice(1)}."`
-        : `"Als ik mijn handen wrijf in mijn droom, dan stap ik direct op mijn doel af."`;
-    }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal).classList.remove('open');
+        });
+      });
 
-    function renderChecklist() {
-      const container = document.getElementById('checklist-container');
-      const groups = [...new Set(state.checklist.map(i => i.cat))];
-      container.innerHTML = groups.map(cat => {
-        const itemsHtml = state.checklist
-          .filter(i => i.cat === cat)
-          .map(item => `
-            <div class="check-item ${item.done ? 'done' : ''}" onclick="toggleCheckItem('${item.id}')">
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) bg.classList.remove('open');
+        });
+      });
+
+      /* Tab 1 */
+      function playSoftChime(freq = 432, duration = 0.35) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      document.getElementById('btn-rc-add').addEventListener('click', () => {
+        state.rcCount++;
+        if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+        playSoftChime(528, 0.15);
+        saveState();
+        renderToday();
+        showToast('Check gelogd! Adem uit & wrijf 5s je handen.');
+      });
+
+      document.getElementById('night-goal-input').addEventListener('input', (e) => {
+        state.nightGoal = e.target.value;
+        saveState();
+        updateAnchorPreview();
+      });
+
+      function updateAnchorPreview() {
+        const g = (state.nightGoal || '').trim();
+        document.getElementById('anchor-preview').textContent = g
+          ? `"Als ik mijn handen wrijf in mijn droom, dan ga ik direct ${g.charAt(0).toLowerCase() + g.slice(1)}."`
+          : `"Als ik mijn handen wrijf in mijn droom, dan stap ik direct op mijn doel af."`;
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById('checklist-container');
+        const groups = [...new Set(state.checklist.map(i => i.cat))];
+        container.innerHTML = groups.map(cat => {
+          const itemsHtml = state.checklist.filter(i => i.cat === cat).map(item => `
+            <div class="check-item ${item.done ? 'done' : ''}" data-check-id="${item.id}">
               <div class="check-box">${item.done ? '✓' : ''}</div>
               <div>
                 <div class="check-label">${item.label}</div>
@@ -1294,702 +960,501 @@
               </div>
             </div>
           `).join('');
-        return `<div class="checklist-group"><div class="checklist-group-title">${cat}</div>${itemsHtml}</div>`;
-      }).join('');
-    }
+          return `<div class="checklist-group"><div class="checklist-group-title">${cat}</div>${itemsHtml}</div>`;
+        }).join('');
+      }
 
-    function toggleCheckItem(id) {
-      const item = state.checklist.find(i => i.id === id);
-      if (item) {
-        item.done = !item.done;
+      document.getElementById('checklist-container').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-check-id]');
+        if (!row) return;
+        const item = state.checklist.find(i => i.id === row.dataset.checkId);
+        if (item) {
+          item.done = !item.done;
+          saveState();
+          renderChecklist();
+        }
+      });
+
+      document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+        state.checklist.forEach(i => i.done = false);
         saveState();
         renderChecklist();
+        showToast('Dagchecklist gereset');
+      });
+
+      let reminderInterval = null;
+      document.getElementById('reminder-toggle-btn').addEventListener('click', () => {
+        const btn = document.getElementById('reminder-toggle-btn');
+        const status = document.getElementById('reminder-status');
+        if (reminderInterval) {
+          clearInterval(reminderInterval);
+          reminderInterval = null;
+          btn.textContent = '🔔 Start chime (45m)';
+          status.textContent = 'Herinnerings-chime: Uit';
+        } else {
+          playSoftChime(432, 0.25);
+          reminderInterval = setInterval(() => {
+            playSoftChime(432, 0.35);
+            if (navigator.vibrate) navigator.vibrate([100, 80, 100]);
+            showToast('🔔 Reality Check tijd!');
+          }, 45 * 60 * 1000);
+          btn.textContent = '🔕 Stop chime';
+          status.textContent = 'Actief: elke 45 min zachte toon';
+        }
+      });
+
+      function renderToday() {
+        document.getElementById('rc-counter').innerHTML = `${state.rcCount} <span style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">/ 8 doel</span>`;
+        document.getElementById('night-goal-input').value = state.nightGoal || '';
+        updateAnchorPreview();
+        renderChecklist();
+        updateAiBadge();
       }
-    }
 
-    function resetChecklist() {
-      state.checklist.forEach(i => i.done = false);
-      saveState();
-      renderChecklist();
-      showToast('Dagchecklist gereset');
-    }
+      /* Tab 2: Routine */
+      let trainerSeconds = 120;
+      let trainerTimer = null;
 
-    function renderToday() {
-      document.getElementById('rc-counter').innerHTML = `${state.rcCount} <span style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">/ 8 doel</span>`;
-      document.getElementById('night-goal-input').value = state.nightGoal || '';
-      updateAnchorPreview();
-      renderChecklist();
-      updateAiBadge();
-    }
+      function updateTrainerUI() {
+        const mins = String(Math.floor(trainerSeconds / 60)).padStart(2, '0');
+        const secs = String(trainerSeconds % 60).padStart(2, '0');
+        document.getElementById('trainer-time').textContent = `${mins}:${secs}`;
+        const pills = [document.getElementById('pill-0'), document.getElementById('pill-1'), document.getElementById('pill-2')];
+        pills.forEach(p => p.classList.remove('active'));
+        const goalText = (state.nightGoal || '').trim() ? `"${state.nightGoal}"` : 'je gekozen droomdoel';
+        const ring = document.getElementById('timer-ring');
 
-    /* Reminder chime */
-    let reminderInterval = null;
-    function toggleReminder() {
-      const btn = document.getElementById('reminder-toggle-btn');
-      const status = document.getElementById('reminder-status');
-      if (reminderInterval) {
-        clearInterval(reminderInterval);
-        reminderInterval = null;
-        btn.textContent = '🔔 Start chime (45m)';
-        status.textContent = 'Herinnerings-chime: Uit';
-        showToast('Herinnering uitgeschakeld');
-      } else {
-        playSoftChime(432, 0.25);
-        reminderInterval = setInterval(() => {
-          playSoftChime(432, 0.35);
-          if (navigator.vibrate) navigator.vibrate([100, 80, 100]);
-          showToast('🔔 Reality Check tijd!');
-        }, 45 * 60 * 1000);
-        btn.textContent = '🔕 Stop chime';
-        status.textContent = 'Actief: elke 45 min zachte toon';
-        showToast('Zachte chime gestart (elke 45 min)');
+        if (trainerSeconds > 90) {
+          pills[0].classList.add('active');
+          document.getElementById('trainer-cue').textContent = 'Fase 1: Doel verankeren';
+          document.getElementById('trainer-instruction').textContent = `Focus op ${goalText}. Zie de scène helder voor je.`;
+        } else if (trainerSeconds > 60) {
+          pills[1].classList.add('active');
+          document.getElementById('trainer-cue').textContent = 'Fase 2: Fysieke reflex';
+          document.getElementById('trainer-instruction').textContent = 'Knijp nu je neus dicht, adem rustig uit en wrijf je handen 5 seconden warm.';
+        } else {
+          pills[2].classList.add('active');
+          const cycle = (60 - trainerSeconds) % 10;
+          if (cycle < 4) {
+            ring.className = 'timer-ring inhale';
+            document.getElementById('trainer-cue').textContent = 'Adem rustig in (4s)...';
+          } else {
+            ring.className = 'timer-ring exhale';
+            document.getElementById('trainer-cue').textContent = 'Adem langzaam uit (6s)...';
+          }
+          document.getElementById('trainer-instruction').textContent = `Sluit je ogen en speel de overgang mentaal af: handen wrijven → ${goalText}.`;
+        }
       }
-    }
 
-    function playSoftChime(freq = 432, duration = 0.4) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch (e) {}
-    }
+      document.getElementById('trainer-start-btn').addEventListener('click', () => {
+        const btn = document.getElementById('trainer-start-btn');
+        if (trainerTimer) {
+          clearInterval(trainerTimer);
+          trainerTimer = null;
+          btn.textContent = '▶ Hervat routine';
+          document.getElementById('timer-ring').className = 'timer-ring';
+        } else {
+          btn.textContent = '⏸ Pauzeer';
+          trainerTimer = setInterval(() => {
+            trainerSeconds--;
+            updateTrainerUI();
+            if (trainerSeconds <= 0) {
+              clearInterval(trainerTimer);
+              trainerTimer = null;
+              playSoftChime(528, 0.6);
+              btn.textContent = '▶ Opnieuw starten';
+              document.getElementById('trainer-cue').textContent = 'Klaar — welterusten 🌙';
+              document.getElementById('timer-ring').className = 'timer-ring';
+            }
+          }, 1000);
+          updateTrainerUI();
+        }
+      });
 
-    /* ==================== TAB 2: 2-MINUTE ROUTINE TRAINER ==================== */
-    let trainerSeconds = 120;
-    let trainerTimer = null;
-
-    function toggleTrainer() {
-      const btn = document.getElementById('trainer-start-btn');
-      if (trainerTimer) {
+      document.getElementById('trainer-reset-btn').addEventListener('click', () => {
         clearInterval(trainerTimer);
         trainerTimer = null;
-        btn.textContent = '▶ Hervat routine';
+        trainerSeconds = 120;
+        document.getElementById('trainer-start-btn').textContent = '▶ Start 2-minuten routine';
         document.getElementById('timer-ring').className = 'timer-ring';
-      } else {
-        btn.textContent = '⏸ Pauzeer';
-        trainerTimer = setInterval(() => {
-          trainerSeconds--;
-          updateTrainerUI();
-          if (trainerSeconds <= 0) {
-            clearInterval(trainerTimer);
-            trainerTimer = null;
-            playSoftChime(528, 0.6);
-            btn.textContent = '▶ Opnieuw starten';
-            document.getElementById('trainer-cue').textContent = 'Klaar — welterusten 🌙';
-            document.getElementById('timer-ring').className = 'timer-ring';
-          }
-        }, 1000);
         updateTrainerUI();
-      }
-    }
-
-    function resetTrainer() {
-      clearInterval(trainerTimer);
-      trainerTimer = null;
-      trainerSeconds = 120;
-      document.getElementById('trainer-start-btn').textContent = '▶ Start 2-minuten routine';
-      document.getElementById('timer-ring').className = 'timer-ring';
-      updateTrainerUI();
-    }
-
-    function updateTrainerUI() {
-      const mins = String(Math.floor(trainerSeconds / 60)).padStart(2, '0');
-      const secs = String(trainerSeconds % 60).padStart(2, '0');
-      document.getElementById('trainer-time').textContent = `${mins}:${secs}`;
-
-      const pills = [document.getElementById('pill-0'), document.getElementById('pill-1'), document.getElementById('pill-2')];
-      pills.forEach(p => p.classList.remove('active'));
-
-      const goalText = state.nightGoal.trim() ? `"${state.nightGoal}"` : 'je gekozen droomdoel';
-      const ring = document.getElementById('timer-ring');
-
-      if (trainerSeconds > 90) {
-        pills[0].classList.add('active');
-        document.getElementById('trainer-cue').textContent = 'Fase 1: Doel verankeren';
-        document.getElementById('trainer-instruction').textContent = `Focus op ${goalText}. Zie de scène helder voor je.`;
-      } else if (trainerSeconds > 60) {
-        pills[1].classList.add('active');
-        document.getElementById('trainer-cue').textContent = 'Fase 2: Fysieke reflex';
-        document.getElementById('trainer-instruction').textContent = 'Knijp nu je neus dicht, adem rustig uit en wrijf je handen 5 seconden warm.';
-      } else {
-        pills[2].classList.add('active');
-        const cycle = (60 - trainerSeconds) % 10;
-        if (cycle < 4) {
-          ring.className = 'timer-ring inhale';
-          document.getElementById('trainer-cue').textContent = 'Adem rustig in (4s)...';
-        } else {
-          ring.className = 'timer-ring exhale';
-          document.getElementById('trainer-cue').textContent = 'Adem langzaam uit (6s)...';
-        }
-        document.getElementById('trainer-instruction').textContent = `Sluit je ogen en speel de overgang mentaal af: handen wrijven → ${goalText}.`;
-      }
-    }
-
-    /* ==================== TAB 3: VOICE-TO-TEXT & SMART REPHRASING ==================== */
-    let recognition = null;
-    let isRecording = false;
-    let rawBackupText = '';
-    let selectedClarity = 3;
-
-    function toggleSpeech() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast('Spraakherkenning wordt niet ondersteund in deze browser. Gebruik de microfoon op je toetsenbord.');
-        return;
-      }
-
-      if (isRecording && recognition) {
-        recognition.stop();
-        return;
-      }
-
-      recognition = new SpeechRecognition();
-      recognition.lang = 'nl-BE';
-      recognition.continuous = true;
-      recognition.interimResults = true;
-
-      const textarea = document.getElementById('dream-text');
-      const startText = textarea.value ? textarea.value.trim() + ' ' : '';
-      let finalTranscript = '';
-
-      recognition.onstart = () => {
-        isRecording = true;
-        document.getElementById('mic-btn').classList.add('recording');
-        document.getElementById('voice-bar').classList.add('recording');
-        document.getElementById('voice-status').textContent = 'Luisteren... spreek rustig je droom in';
-      };
-
-      recognition.onresult = (event) => {
-        let interim = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalTranscript += transcript + ' ';
-          } else {
-            interim += transcript;
-          }
-        }
-        textarea.value = startText + finalTranscript + interim;
-      };
-
-      recognition.onerror = (e) => {
-        showToast('Microfoon melding: ' + e.error);
-      };
-
-      recognition.onend = () => {
-        isRecording = false;
-        document.getElementById('mic-btn').classList.remove('recording');
-        document.getElementById('voice-bar').classList.remove('recording');
-        document.getElementById('voice-status').textContent = 'Opname gestopt — tik op "Herfraseer naar mooie zinnen"';
-      };
-
-      recognition.start();
-    }
-
-    /* Smart Dutch local cleaner + optional Gemini AI rephraser */
-    function cleanDutchLocal(raw) {
-      let text = raw.trim();
-      if (!text) return '';
-
-      // Remove common spoken filler words and hesitations
-      text = text.replace(/\b(euhm+|uhm+|euh+|uh+|eh+|dus ja|zeg maar|eigenlijk|weet je wel|ofzo|en toen ja)\b/gi, '');
-      // Collapse duplicate consecutive words ("ik ik liep")
-      text = text.replace(/\b(\w+)\s+\1\b/gi, '$1');
-      // Normalize whitespace
-      text = text.replace(/\s+/g, ' ').trim();
-
-      // Split into logical clauses on pauses/connectors when sentences are very long
-      text = text.replace(/\s+(en toen|daarna|ineens|plotseling|vervolgens|opeens)\s+/gi, (match, p1) => {
-        return '. ' + p1.charAt(0).toUpperCase() + p1.slice(1).toLowerCase() + ' ';
       });
 
-      // Capitalize sentences and ensure proper punctuation
-      const sentences = text.split(/(?<=[.!?])\s+/).map(s => {
-        s = s.trim().replace(/^[,;:\-\s]+/, '');
-        if (!s) return '';
-        s = s.charAt(0).toUpperCase() + s.slice(1);
-        if (!/[.!?]$/.test(s)) s += '.';
-        return s;
-      }).filter(Boolean);
+      /* Tab 3: Logboek & Voice */
+      let recognition = null;
+      let isRecording = false;
+      let rawBackupText = '';
+      let selectedClarity = 3;
 
-      return sentences.join(' ');
-    }
+      document.getElementById('mic-btn').addEventListener('click', () => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showToast('Gebruik de microfoon op je toetsenbord om in te spreken.');
+          return;
+        }
+        if (isRecording && recognition) {
+          recognition.stop();
+          return;
+        }
+        recognition = new SpeechRecognition();
+        recognition.lang = 'nl-BE';
+        recognition.continuous = true;
+        recognition.interimResults = true;
 
-    async function rephraseDreamText() {
-      const textarea = document.getElementById('dream-text');
-      const raw = textarea.value.trim();
-      if (!raw) {
-        showToast('Typ of spreek eerst kort je droom in.');
-        return;
-      }
+        const textarea = document.getElementById('dream-text');
+        const startText = textarea.value ? textarea.value.trim() + ' ' : '';
+        let finalTranscript = '';
 
-      rawBackupText = raw;
-      document.getElementById('undo-rephrase-btn').style.display = 'inline-flex';
-      const btn = document.getElementById('rephrase-btn');
-      btn.disabled = true;
-      btn.textContent = '⏳ Bezig met herfraseren...';
-
-      if (state.apiKey) {
-        try {
-          const prompt = `Je bent een redacteur voor een persoonlijk droomlogboek. Zet onderstaande ingesproken droomnotitie om in mooie, heldere, vloeiende Nederlandse zinnen in de ik-vorm, zonder details te verzinnen of weg te laten. Geef ook een korte titel en 2 tot 4 steekwoorden (dream signs).
-Antwoord strikt in geldig JSON-formaat: {"titel": "...", "tekst": "...", "signs": "woord1, woord2"}
-
-Ruwe notitie:
-${raw}`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            })
-          });
-          const data = await res.json();
-          const outText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (outText) {
-            const parsed = JSON.parse(outText);
-            textarea.value = parsed.tekst || cleanDutchLocal(raw);
-            if (parsed.titel && !document.getElementById('dream-title').value) {
-              document.getElementById('dream-title').value = parsed.titel;
-            }
-            if (parsed.signs && !document.getElementById('dream-signs').value) {
-              document.getElementById('dream-signs').value = parsed.signs;
-            }
-            showToast('✨ AI heeft je droom herschreven in mooie zinnen!');
-            btn.disabled = false;
-            btn.textContent = '✨ Herfraseer naar mooie zinnen';
-            return;
+        recognition.onstart = () => {
+          isRecording = true;
+          document.getElementById('mic-btn').classList.add('recording');
+          document.getElementById('voice-status').textContent = 'Luisteren... spreek rustig in';
+        };
+        recognition.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const t = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalTranscript += t + ' ';
+            else interim += t;
           }
-        } catch (err) {
-          console.warn('Gemini fallback naar lokaal:', err);
-        }
-      }
-
-      // Offline / local fallback
-      textarea.value = cleanDutchLocal(raw);
-      if (!document.getElementById('dream-title').value) {
-        const firstWords = textarea.value.split(' ').slice(0, 5).join(' ').replace(/[.!?]$/, '');
-        document.getElementById('dream-title').value = firstWords + '...';
-      }
-      showToast('✨ Zinnen opgeschoond en netjes opgemaakt!');
-      btn.disabled = false;
-      btn.textContent = '✨ Herfraseer naar mooie zinnen';
-    }
-
-    function undoRephrase() {
-      if (rawBackupText) {
-        document.getElementById('dream-text').value = rawBackupText;
-        document.getElementById('undo-rephrase-btn').style.display = 'none';
-      }
-    }
-
-    function setClarity(val) {
-      selectedClarity = val;
-      document.querySelectorAll('#clarity-stars .star-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.val) <= val);
-      });
-    }
-
-    function toggleChip(el) {
-      el.classList.toggle('selected');
-    }
-
-    function saveDreamEntry() {
-      const text = document.getElementById('dream-text').value.trim();
-      if (!text) {
-        showToast('Vul eerst een korte beschrijving van je droom in.');
-        return;
-      }
-
-      const title = document.getElementById('dream-title').value.trim() || 'Droom van ' + new Date().toLocaleDateString('nl-BE');
-      const type = document.getElementById('dream-type').value;
-      const wakeReason = document.getElementById('wake-reason').value;
-      const techniques = [...document.querySelectorAll('#tech-chips .chip.selected')].map(c => c.textContent);
-      const signs = document.getElementById('dream-signs').value
-        .split(',')
-        .map(s => s.trim().toLowerCase())
-        .filter(Boolean);
-
-      const entry = {
-        id: 'd_' + Date.now(),
-        date: new Date().toISOString(),
-        title,
-        text,
-        type,
-        clarity: selectedClarity,
-        wakeReason,
-        techniques,
-        signs,
-        imageData: null,
-        videoUrl: null
-      };
-
-      state.dreams.unshift(entry);
-      saveState();
-
-      // Reset form
-      document.getElementById('dream-text').value = '';
-      document.getElementById('dream-title').value = '';
-      document.getElementById('dream-signs').value = '';
-      document.getElementById('undo-rephrase-btn').style.display = 'none';
-      document.querySelectorAll('#tech-chips .chip').forEach(c => c.classList.remove('selected'));
-
-      renderDreams();
-      showToast('Droom opgeslagen in je logboek!');
-    }
-
-    function deleteDream(id) {
-      if (!confirm('Deze droom verwijderen?')) return;
-      state.dreams = state.dreams.filter(d => d.id !== id);
-      saveState();
-      renderDreams();
-    }
-
-    function renderDreams() {
-      const list = document.getElementById('dreams-list');
-      const query = (document.getElementById('search-dreams').value || '').toLowerCase();
-      const filter = document.getElementById('filter-dreams').value;
-
-      const filtered = state.dreams.filter(d => {
-        if (filter !== 'all' && d.type !== filter) return false;
-        if (query) {
-          const hay = (d.title + ' ' + d.text + ' ' + d.signs.join(' ')).toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
+          textarea.value = startText + finalTranscript + interim;
+        };
+        recognition.onend = () => {
+          isRecording = false;
+          document.getElementById('mic-btn').classList.remove('recording');
+          document.getElementById('voice-status').textContent = 'Opname gestopt — tik op "Herfraseer"';
+        };
+        recognition.start();
       });
 
-      if (!filtered.length) {
-        list.innerHTML = `<p class="muted" style="text-align:center;padding:18px 0;">Nog geen dromen gevonden. Spreek of typ hierboven je eerste droom in!</p>`;
-        return;
+      function cleanDutchLocal(raw) {
+        let text = raw.trim();
+        if (!text) return '';
+        text = text.replace(/\b(euhm+|uhm+|euh+|uh+|eh+|dus ja|zeg maar|eigenlijk|weet je wel|ofzo|en toen ja)\b/gi, '');
+        text = text.replace(/\b(\w+)\s+\1\b/gi, '$1');
+        text = text.replace(/\s+/g, ' ').trim();
+        text = text.replace(/\s+(en toen|daarna|ineens|plotseling|vervolgens|opeens)\s+/gi, (_, p1) => '. ' + p1.charAt(0).toUpperCase() + p1.slice(1).toLowerCase() + ' ');
+        return text.split(/(?<=[.!?])\s+/).map(s => {
+          s = s.trim().replace(/^[,;:\-\s]+/, '');
+          if (!s) return '';
+          s = s.charAt(0).toUpperCase() + s.slice(1);
+          if (!/[.!?]$/.test(s)) s += '.';
+          return s;
+        }).filter(Boolean).join(' ');
       }
 
-      const typeBadges = {
-        lucide: '<span class="badge badge-amber">✨ Lucide</span>',
-        false_awakening: '<span class="badge badge-purple">⏰ False Awakening</span>',
-        gewoon: '<span class="badge badge-emerald">💤 Gewoon</span>',
-        nachtmerrie: '<span class="badge badge-rose">⚡ Nachtmerrie</span>'
-      };
+      document.getElementById('rephrase-btn').addEventListener('click', async () => {
+        const textarea = document.getElementById('dream-text');
+        const raw = textarea.value.trim();
+        if (!raw) { showToast('Typ of spreek eerst je droom in.'); return; }
+        rawBackupText = raw;
+        document.getElementById('undo-rephrase-btn').style.display = 'inline-flex';
+        const btn = document.getElementById('rephrase-btn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Bezig...';
 
-      list.innerHTML = filtered.map(d => {
-        const dateStr = new Date(d.date).toLocaleDateString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short' });
-        const tagsHtml = [...d.techniques, ...d.signs.map(s => '#' + s)]
-          .map(t => `<span class="badge badge-purple" style="font-size:0.7rem;">${t}</span>`)
-          .join(' ');
-
-        const mediaHtml = (d.imageData || d.videoUrl) ? `
-          <div class="dream-media">
-            ${d.imageData ? `<img src="${d.imageData}" alt="AI droombeeld" />` : ''}
-            ${d.videoUrl ? `<video src="${d.videoUrl}" controls playsinline loop></video>` : ''}
-          </div>
-        ` : '';
-
-        return `
-          <div class="dream-card">
-            <div class="dream-meta">
-              <div>${typeBadges[d.type] || ''} <span class="muted" style="margin-left:6px;">${dateStr} · Controle ${d.clarity}/5</span></div>
-              <button class="btn btn-ghost" onclick="deleteDream('${d.id}')">🗑️</button>
-            </div>
-            <div class="dream-title">${escapeHtml(d.title)}</div>
-            <div class="dream-body">${escapeHtml(d.text)}</div>
-            ${mediaHtml}
-            <div class="chip-group mb-10">${tagsHtml}</div>
-            <div class="btn-row" style="justify-content:space-between;align-items:center;">
-              <span class="muted" style="font-size:0.75rem;">Ontwaakt: ${escapeHtml(d.wakeReason)}</span>
-              <button class="btn btn-secondary btn-sm" onclick="openMediaStudio('${d.id}')">🎨 AI Beeld / Video</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    /* ==================== AI IMAGE & VIDEO STUDIO ==================== */
-    let activeMediaDreamId = null;
-
-    function openMediaStudio(dreamId) {
-      activeMediaDreamId = dreamId;
-      const dream = state.dreams.find(d => d.id === dreamId);
-      if (!dream) return;
-
-      document.getElementById('media-status').textContent = '';
-      document.getElementById('media-result').innerHTML = dream.imageData
-        ? `<div class="dream-media"><img src="${dream.imageData}" alt="Opgeslagen droombeeld"/></div>`
-        : '';
-
-      updateMediaPromptPreview();
-      document.getElementById('media-modal').classList.add('open');
-    }
-
-    function updateMediaPromptPreview() {
-      const dream = state.dreams.find(d => d.id === activeMediaDreamId);
-      if (!dream) return;
-      const style = document.getElementById('media-style').value;
-      const sceneSnippet = dream.text.slice(0, 260).replace(/\s+/g, ' ');
-      document.getElementById('media-prompt').value = `Dream scene: ${sceneSnippet}. Visual style: ${style}, dreamlike atmosphere, ultra detailed.`;
-    }
-
-    async function generateDreamImage() {
-      const prompt = document.getElementById('media-prompt').value.trim();
-      const status = document.getElementById('media-status');
-      const result = document.getElementById('media-result');
-      const btn = document.getElementById('gen-img-btn');
-
-      if (!state.apiKey) {
-        status.textContent = 'Geen Gemini API-sleutel ingesteld — we genereren via gratis beeld-preview of open ImageFX hieronder.';
-        const fallbackUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=512&nologo=true`;
-        result.innerHTML = `<div class="dream-media"><img src="${fallbackUrl}" alt="AI Droombeeld" onload="saveRemoteImageToDream('${fallbackUrl}')" /></div>`;
-        return;
-      }
-
-      btn.disabled = true;
-      status.textContent = '🎨 AI schildert jouw droomscène...';
-
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(state.apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            instances: [{ prompt }],
-            parameters: { sampleCount: 1, aspectRatio: '4:3' }
-          })
-        });
-        const data = await res.json();
-        const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
-
-        if (b64) {
-          const dataUrl = `data:image/jpeg;base64,${b64}`;
-          const dream = state.dreams.find(d => d.id === activeMediaDreamId);
-          if (dream) {
-            dream.imageData = dataUrl;
-            saveState();
-            renderDreams();
-          }
-          result.innerHTML = `<div class="dream-media"><img src="${dataUrl}" alt="AI Droombeeld"/></div>`;
-          status.textContent = '✅ Droombeeld opgeslagen bij je logboek!';
-        } else {
-          throw new Error(data?.error?.message || 'Geen beeld ontvangen');
-        }
-      } catch (err) {
-        status.textContent = 'Kon niet direct via API genereren (' + err.message + '). Gebruik de gratis knop hieronder.';
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function saveRemoteImageToDream(url) {
-      const dream = state.dreams.find(d => d.id === activeMediaDreamId);
-      if (dream && !dream.imageData) {
-        dream.imageData = url;
-        saveState();
-        renderDreams();
-      }
-    }
-
-    async function generateDreamVideo() {
-      const prompt = document.getElementById('media-prompt').value.trim() + ' Slow floating camera motion, ethereal dream transition, 5 seconds.';
-      const status = document.getElementById('media-status');
-      const result = document.getElementById('media-result');
-      const btn = document.getElementById('gen-vid-btn');
-
-      if (!state.apiKey) {
-        navigator.clipboard?.writeText(prompt);
-        status.textContent = '📋 Videoprompt gekopieerd! Plak deze in Luma Dream Machine of Kling via de knop hieronder.';
-        return;
-      }
-
-      btn.disabled = true;
-      status.textContent = '🎬 Veo videomodel wordt gestart (dit kan 30–60 sec duren)...';
-
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning?key=${encodeURIComponent(state.apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            instances: [{ prompt }],
-            parameters: { aspectRatio: '16:9' }
-          })
-        });
-        const op = await res.json();
-        if (!op.name) throw new Error(op?.error?.message || 'Veo niet beschikbaar op deze API-sleutel');
-
-        // Poll operation
-        for (let i = 0; i < 18; i++) {
-          await new Promise(r => setTimeout(r, 5000));
-          const pollRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${op.name}?key=${encodeURIComponent(state.apiKey)}`);
-          const pollData = await pollRes.json();
-          if (pollData.done) {
-            const vidUri = pollData?.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri;
-            if (vidUri) {
-              const fullVidUrl = `${vidUri}&key=${encodeURIComponent(state.apiKey)}`;
-              const dream = state.dreams.find(d => d.id === activeMediaDreamId);
-              if (dream) {
-                dream.videoUrl = fullVidUrl;
-                saveState();
-                renderDreams();
-              }
-              result.innerHTML = `<div class="dream-media"><video src="${fullVidUrl}" controls autoplay loop playsinline></video></div>`;
-              status.textContent = '✅ Droomclip gegenereerd!';
+        if (state.apiKey) {
+          try {
+            const prompt = `Zet onderstaande droomnotitie om in mooie, heldere, vloeiende Nederlandse zinnen in de ik-vorm, zonder details te verzinnen. Antwoord strikt in JSON: {"titel": "...", "tekst": "...", "signs": "woord1, woord2"}\n\nNotitie:\n${raw}`;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+            });
+            const data = await res.json();
+            const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+            if (parsed.tekst) {
+              textarea.value = parsed.tekst;
+              if (parsed.titel && !document.getElementById('dream-title').value) document.getElementById('dream-title').value = parsed.titel;
+              if (parsed.signs && !document.getElementById('dream-signs').value) document.getElementById('dream-signs').value = parsed.signs;
+              showToast('✨ AI heeft je droom herschreven!');
               btn.disabled = false;
+              btn.textContent = '✨ Herfraseer naar mooie zinnen';
               return;
             }
-            throw new Error('Geen video-URI ontvangen');
-          }
+          } catch (e) {}
         }
-        throw new Error('Time-out bij videogeneratie');
-      } catch (err) {
-        navigator.clipboard?.writeText(prompt);
-        status.textContent = '⚠️ Directe Veo-video niet gelukt (' + err.message + '). Videoprompt is gekopieerd — open een gratis AI-videotool hieronder.';
-      } finally {
+
+        textarea.value = cleanDutchLocal(raw);
+        if (!document.getElementById('dream-title').value) {
+          document.getElementById('dream-title').value = textarea.value.split(' ').slice(0, 5).join(' ').replace(/[.!?]$/, '') + '...';
+        }
+        showToast('✨ Zinnen opgeschoond!');
         btn.disabled = false;
-      }
-    }
+        btn.textContent = '✨ Herfraseer naar mooie zinnen';
+      });
 
-    function openExternalAI(kind) {
-      const prompt = document.getElementById('media-prompt').value.trim();
-      navigator.clipboard?.writeText(prompt);
-      showToast('Prompt gekopieerd naar klembord!');
-      const url = kind === 'image'
-        ? 'https://labs.google/fx/tools/image-fx'
-        : 'https://lumalabs.ai/dream-machine';
-      window.open(url, '_blank', 'noopener');
-    }
-
-    /* ==================== TAB 4: INSIGHTS & STATS ==================== */
-    function renderStats() {
-      const total = state.dreams.length;
-      const lucidCount = state.dreams.filter(d => d.type === 'lucide').length;
-      const faCount = state.dreams.filter(d => d.type === 'false_awakening').length;
-      const ratio = total ? Math.round((lucidCount / total) * 100) : 0;
-      const avgClarity = total
-        ? (state.dreams.reduce((acc, d) => acc + (Number(d.clarity) || 3), 0) / total).toFixed(1)
-        : '0.0';
-
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-ratio').textContent = ratio + '%';
-      document.getElementById('stat-clarity').textContent = avgClarity + ' / 5';
-      document.getElementById('stat-fa').textContent = faCount;
-
-      // Top Dream Signs
-      const signCounts = {};
-      state.dreams.forEach(d => (d.signs || []).forEach(s => { signCounts[s] = (signCounts[s] || 0) + 1; }));
-      renderBarChart('signs-chart', signCounts, 'Log dromen met steekwoorden om patronen te zien.');
-
-      // Wake reasons
-      const wakeCounts = {};
-      state.dreams.forEach(d => { if (d.wakeReason) wakeCounts[d.wakeReason] = (wakeCounts[d.wakeReason] || 0) + 1; });
-      renderBarChart('wake-chart', wakeCounts, 'Nog geen gegevens beschikbaar.');
-    }
-
-    function renderBarChart(containerId, countsObj, emptyMsg) {
-      const el = document.getElementById(containerId);
-      const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      if (!entries.length) {
-        el.innerHTML = `<p class="muted">${emptyMsg}</p>`;
-        return;
-      }
-      const max = entries[0][1];
-      el.innerHTML = entries.map(([label, count]) => `
-        <div class="bar-row">
-          <div class="bar-label"><span>${escapeHtml(label)}</span><strong>${count}×</strong></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((count / max) * 100)}%"></div></div>
-        </div>
-      `).join('');
-    }
-
-    function updateStreakBadge() {
-      const days = new Set(state.dreams.map(d => new Date(d.date).toDateString()));
-      let streak = 0;
-      const cursor = new Date();
-      while (days.has(cursor.toDateString())) {
-        streak++;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      document.getElementById('streak-badge').textContent = `${streak}d streak`;
-    }
-
-    /* ==================== SETTINGS, EXPORT & MODALS ==================== */
-    function openSettings() {
-      document.getElementById('api-key-input').value = state.apiKey || '';
-      document.getElementById('settings-modal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    function saveApiKey() {
-      state.apiKey = document.getElementById('api-key-input').value.trim();
-      saveState();
-      updateAiBadge();
-      closeModal('settings-modal');
-      showToast(state.apiKey ? 'Gemini API-sleutel lokaal opgeslagen!' : 'API-sleutel gewist (offline modus).');
-    }
-
-    function updateAiBadge() {
-      const badge = document.getElementById('ai-mode-badge');
-      if (state.apiKey) {
-        badge.textContent = '✨ Gemini AI actief';
-        badge.className = 'badge badge-amber';
-      } else {
-        badge.textContent = 'Offline opschoning actief';
-        badge.className = 'badge badge-purple';
-      }
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `lucid-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          state = { ...state, ...imported };
-          saveState();
-          renderToday();
-          renderDreams();
-          showToast('Back-up succesvol hersteld!');
-        } catch {
-          showToast('Ongeldig JSON-bestand.');
+      document.getElementById('undo-rephrase-btn').addEventListener('click', () => {
+        if (rawBackupText) {
+          document.getElementById('dream-text').value = rawBackupText;
+          document.getElementById('undo-rephrase-btn').style.display = 'none';
         }
-      };
-      reader.readAsText(file);
-    }
+      });
 
-    /* ==================== INIT ==================== */
-    loadState();
-    renderToday();
-    renderDreams();
-    updateStreakBadge();
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(console.error);
-  });
-}
+      document.querySelectorAll('#clarity-stars .star-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedClarity = Number(btn.dataset.val);
+          document.querySelectorAll('#clarity-stars .star-btn').forEach(b => {
+            b.classList.toggle('active', Number(b.dataset.val) <= selectedClarity);
+          });
+        });
+      });
+
+      document.querySelectorAll('#tech-chips .chip').forEach(chip => {
+        chip.addEventListener('click', () => chip.classList.toggle('selected'));
+      });
+
+      document.getElementById('btn-save-dream').addEventListener('click', () => {
+        const text = document.getElementById('dream-text').value.trim();
+        if (!text) { showToast('Vul eerst een droombeschrijving in.'); return; }
+        const entry = {
+          id: 'd_' + Date.now(),
+          date: new Date().toISOString(),
+          title: document.getElementById('dream-title').value.trim() || 'Droom van ' + new Date().toLocaleDateString('nl-BE'),
+          text,
+          type: document.getElementById('dream-type').value,
+          clarity: selectedClarity,
+          wakeReason: document.getElementById('wake-reason').value,
+          techniques: [...document.querySelectorAll('#tech-chips .chip.selected')].map(c => c.textContent),
+          signs: document.getElementById('dream-signs').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
+          imageData: null,
+          videoUrl: null
+        };
+        state.dreams.unshift(entry);
+        saveState();
+        document.getElementById('dream-text').value = '';
+        document.getElementById('dream-title').value = '';
+        document.getElementById('dream-signs').value = '';
+        document.getElementById('undo-rephrase-btn').style.display = 'none';
+        document.querySelectorAll('#tech-chips .chip').forEach(c => c.classList.remove('selected'));
+        renderDreams();
+        showToast('Droom opgeslagen!');
+      });
+
+      document.getElementById('search-dreams').addEventListener('input', renderDreams);
+      document.getElementById('filter-dreams').addEventListener('change', renderDreams);
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderDreams() {
+        const list = document.getElementById('dreams-list');
+        const query = (document.getElementById('search-dreams').value || '').toLowerCase();
+        const filter = document.getElementById('filter-dreams').value;
+        const filtered = state.dreams.filter(d => {
+          if (filter !== 'all' && d.type !== filter) return false;
+          if (query && !(d.title + ' ' + d.text + ' ' + (d.signs || []).join(' ')).toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          list.innerHTML = `<p class="muted" style="text-align:center;padding:18px 0;">Nog geen dromen gevonden.</p>`;
+          return;
+        }
+
+        const badges = {
+          lucide: '<span class="badge badge-amber">✨ Lucide</span>',
+          false_awakening: '<span class="badge badge-purple">⏰ False Awakening</span>',
+          gewoon: '<span class="badge badge-emerald">💤 Gewoon</span>',
+          nachtmerrie: '<span class="badge badge-rose">⚡ Nachtmerrie</span>'
+        };
+
+        list.innerHTML = filtered.map(d => {
+          const dateStr = new Date(d.date).toLocaleDateString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short' });
+          const tagsHtml = [...(d.techniques || []), ...(d.signs || []).map(s => '#' + s)]
+            .map(t => `<span class="badge badge-purple" style="font-size:0.7rem;">${escapeHtml(t)}</span>`).join(' ');
+          const mediaHtml = (d.imageData || d.videoUrl) ? `<div class="dream-media">${d.imageData ? `<img src="${d.imageData}" alt="Droombeeld"/>` : ''}${d.videoUrl ? `<video src="${d.videoUrl}" controls playsinline loop></video>` : ''}</div>` : '';
+          return `
+            <div class="dream-card">
+              <div class="dream-meta">
+                <div>${badges[d.type] || ''} <span class="muted" style="margin-left:6px;">${dateStr} · Controle ${d.clarity}/5</span></div>
+                <button type="button" class="btn btn-ghost" data-delete-id="${d.id}">🗑️</button>
+              </div>
+              <div class="dream-title">${escapeHtml(d.title)}</div>
+              <div class="dream-body">${escapeHtml(d.text)}</div>
+              ${mediaHtml}
+              <div class="chip-group mb-10">${tagsHtml}</div>
+              <div class="btn-row" style="justify-content:space-between;align-items:center;">
+                <span class="muted" style="font-size:0.75rem;">Ontwaakt: ${escapeHtml(d.wakeReason)}</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-media-id="${d.id}">🎨 AI Beeld / Video</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('dreams-list').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          state.dreams = state.dreams.filter(d => d.id !== delBtn.dataset.deleteId);
+          saveState();
+          renderDreams();
+          showToast('Droom verwijderd');
+          return;
+        }
+        const mediaBtn = e.target.closest('[data-media-id]');
+        if (mediaBtn) openMediaStudio(mediaBtn.dataset.mediaId);
+      });
+
+      /* Media Studio */
+      let activeMediaDreamId = null;
+      function openMediaStudio(id) {
+        activeMediaDreamId = id;
+        const dream = state.dreams.find(d => d.id === id);
+        if (!dream) return;
+        document.getElementById('media-status').textContent = '';
+        document.getElementById('media-result').innerHTML = dream.imageData ? `<div class="dream-media"><img src="${dream.imageData}"/></div>` : '';
+        updateMediaPrompt();
+        document.getElementById('media-modal').classList.add('open');
+      }
+
+      function updateMediaPrompt() {
+        const dream = state.dreams.find(d => d.id === activeMediaDreamId);
+        if (!dream) return;
+        const style = document.getElementById('media-style').value;
+        document.getElementById('media-prompt').value = `Dream scene: ${dream.text.slice(0, 240)}. Style: ${style}, atmospheric, detailed.`;
+      }
+      document.getElementById('media-style').addEventListener('change', updateMediaPrompt);
+
+      document.getElementById('gen-img-btn').addEventListener('click', async () => {
+        const prompt = document.getElementById('media-prompt').value.trim();
+        const status = document.getElementById('media-status');
+        const result = document.getElementById('media-result');
+        if (!state.apiKey) {
+          const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=512&nologo=true`;
+          result.innerHTML = `<div class="dream-media"><img src="${url}" alt="AI Beeld"/></div>`;
+          const dream = state.dreams.find(d => d.id === activeMediaDreamId);
+          if (dream) { dream.imageData = url; saveState(); renderDreams(); }
+          status.textContent = '✅ Droombeeld geladen!';
+          return;
+        }
+        status.textContent = '🎨 AI genereert beeld...';
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(state.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ instances: [{ prompt }], parameters: { sampleCount: 1, aspectRatio: '4:3' } })
+          });
+          const data = await res.json();
+          const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+          if (!b64) throw new Error('Geen beeld ontvangen');
+          const dataUrl = `data:image/jpeg;base64,${b64}`;
+          const dream = state.dreams.find(d => d.id === activeMediaDreamId);
+          if (dream) { dream.imageData = dataUrl; saveState(); renderDreams(); }
+          result.innerHTML = `<div class="dream-media"><img src="${dataUrl}"/></div>`;
+          status.textContent = '✅ Opgeslagen!';
+        } catch (err) {
+          status.textContent = 'Fout: ' + err.message;
+        }
+      });
+
+      document.getElementById('gen-vid-btn').addEventListener('click', () => {
+        const prompt = document.getElementById('media-prompt').value.trim() + ' Slow floating camera motion, ethereal dream transition.';
+        navigator.clipboard?.writeText(prompt);
+        document.getElementById('media-status').textContent = '📋 Videoprompt gekopieerd! Plak deze in Luma Dream Machine hieronder.';
+      });
+
+      document.getElementById('ext-img-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('media-prompt').value.trim());
+        window.open('https://labs.google/fx/tools/image-fx', '_blank', 'noopener');
+      });
+
+      document.getElementById('ext-vid-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('media-prompt').value.trim());
+        window.open('https://lumalabs.ai/dream-machine', '_blank', 'noopener');
+      });
+
+      /* Tab 4: Stats */
+      function renderStats() {
+        const total = state.dreams.length;
+        const lucid = state.dreams.filter(d => d.type === 'lucide').length;
+        const fa = state.dreams.filter(d => d.type === 'false_awakening').length;
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-ratio').textContent = (total ? Math.round((lucid / total) * 100) : 0) + '%';
+        document.getElementById('stat-clarity').textContent = (total ? (state.dreams.reduce((a, d) => a + (Number(d.clarity) || 3), 0) / total).toFixed(1) : '0.0') + ' / 5';
+        document.getElementById('stat-fa').textContent = fa;
+
+        const signCounts = {};
+        state.dreams.forEach(d => (d.signs || []).forEach(s => { signCounts[s] = (signCounts[s] || 0) + 1; }));
+        renderBars('signs-chart', signCounts, 'Log dromen met steekwoorden om patronen te zien.');
+
+        const wakeCounts = {};
+        state.dreams.forEach(d => { if (d.wakeReason) wakeCounts[d.wakeReason] = (wakeCounts[d.wakeReason] || 0) + 1; });
+        renderBars('wake-chart', wakeCounts, 'Nog geen gegevens.');
+      }
+
+      function renderBars(id, counts, empty) {
+        const el = document.getElementById(id);
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        if (!entries.length) { el.innerHTML = `<p class="muted">${empty}</p>`; return; }
+        const max = entries[0][1];
+        el.innerHTML = entries.map(([label, c]) => `
+          <div class="bar-row">
+            <div class="bar-label"><span>${escapeHtml(label)}</span><strong>${c}×</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c / max) * 100)}%"></div></div>
+          </div>
+        `).join('');
+      }
+
+      function updateStreakBadge() {
+        const days = new Set(state.dreams.map(d => new Date(d.date).toDateString()));
+        let streak = 0;
+        const cursor = new Date();
+        while (days.has(cursor.toDateString())) { streak++; cursor.setDate(cursor.getDate() - 1); }
+        document.getElementById('streak-badge').textContent = `${streak}d streak`;
+      }
+
+      /* Settings & Backup */
+      document.getElementById('btn-save-apikey').addEventListener('click', () => {
+        state.apiKey = document.getElementById('api-key-input').value.trim();
+        saveState();
+        updateAiBadge();
+        document.getElementById('settings-modal').classList.remove('open');
+        showToast(state.apiKey ? 'API-sleutel opgeslagen!' : 'Sleutel gewist.');
+      });
+
+      function updateAiBadge() {
+        const b = document.getElementById('ai-mode-badge');
+        b.textContent = state.apiKey ? '✨ Gemini AI actief' : 'Offline opschoning actief';
+        b.className = state.apiKey ? 'badge badge-amber' : 'badge badge-purple';
+      }
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `lucid-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
+      document.getElementById('input-import').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            state = { ...state, ...JSON.parse(ev.target.result) };
+            saveState();
+            renderToday();
+            renderDreams();
+            showToast('Back-up hersteld!');
+          } catch { showToast('Ongeldig JSON-bestand.'); }
+        };
+        reader.readAsText(file);
+      });
+
+      /* Service Worker */
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      /* Init */
+      loadState();
+      renderToday();
+      renderDreams();
+      updateStreakBadge();
+    });
   </script>
 </body>
 </html>
